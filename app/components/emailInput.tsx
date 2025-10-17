@@ -1,8 +1,17 @@
+import { EmailValidation } from "@/utils/inputValidations";
 import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 
+interface EmailInputProps {
+    email: string;
+    setEmail: (email: string) => void;
+}
 
-export default function EmailInput() {
+
+export default function EmailInput({ email, setEmail }: EmailInputProps) {
+    const isValidEmail = EmailValidation(email);
+
+
     return (
         <View style={styles.container}>
             <Text style={styles.label}>Email</Text>
@@ -14,8 +23,10 @@ export default function EmailInput() {
                     keyboardType="email-address"
                     autoCapitalize="none"
                     autoCorrect={false}
+                    value={email}
+                    onChangeText={setEmail}
                 />
-                <Ionicons name="checkmark" size={20} color={"green"} />
+                <Ionicons name={isValidEmail ? "checkmark" : "close"} size={20} color={isValidEmail ? "green" : "red"} />
             </View>
         </View>
     )

@@ -1,7 +1,15 @@
 import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { useState } from "react";
+import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
-export default function PasswordInput() {
+interface PasswordInputProps {
+    password: string;
+    setPassword: (password: string) => void;
+}
+
+export default function PasswordInput({ password, setPassword }: PasswordInputProps) {
+    const [ hide, setHide ] = useState<boolean>(true)
+
     return (
         <View style={styles.container}>
             <Text style={styles.label}>Password</Text>
@@ -10,9 +18,15 @@ export default function PasswordInput() {
                     placeholder="password"
                     placeholderTextColor={"#788978"}
                     style={styles.inputText}
-                    secureTextEntry={true}
+                    secureTextEntry={hide}
+                    value={password}
+                    onChangeText={setPassword}
                 />
-                <Ionicons name="eye-off" size={20} color={"grey"} />
+                <TouchableOpacity
+                    onPress={() => setHide(!hide)}
+                >
+                    <Ionicons name={hide ? "eye-off" : "eye"} size={20} color={"grey"} />
+                </TouchableOpacity>
             </View>
         </View>
     )

@@ -50,8 +50,8 @@ export default function Login() {
 
                             <View style={styles.inputContainer}>
                                 <View>
-                                    <EmailInput />
-                                    <PasswordInput />
+                                    <EmailInput email={email} setEmail={setEmail} />
+                                    <PasswordInput password={password} setPassword={setPassword} />
                                     <Link href="./" asChild>
                                         <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
                                     </Link>
