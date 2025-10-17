@@ -1,22 +1,29 @@
+import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text } from "react-native";
 
 interface SignButtonProps {
     font?: "Sigmar" | "Titan_One" | "PlayWright" | "Alumni_Sans";
     label: "Sign In" | "Sign Up";
+    link?: string;
 }
 
-export default function SignButton({ font, label }: SignButtonProps) {
+export default function SignButton({ font, label, link }: SignButtonProps) {
+    const router = useRouter();
+
     const innerStyle = {
         backgroundColor: label === "Sign In" ? "transparent" : "#fff" ,
         color: label === "Sign In" ? "#fff" : "#720719ff"
     }
     return (
-        <Pressable style={[
+        <Pressable
+        style={[
             styles.button,
             {
                 backgroundColor: innerStyle.backgroundColor
             }
-        ]}>
+        ]}
+        onPress={() => router.push(`../${link}`)}
+        >
             <Text style={[
                 styles.buttonText,
                 {
