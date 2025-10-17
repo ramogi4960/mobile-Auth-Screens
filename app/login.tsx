@@ -1,21 +1,122 @@
-import { StyleSheet, Text, View } from "react-native";
+import { useFonts } from "expo-font";
+import { LinearGradient } from "expo-linear-gradient";
+import { Link } from "expo-router";
+import { useState } from "react";
+import { Keyboard, KeyboardAvoidingView, Platform, StyleSheet, Text, TouchableWithoutFeedback, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import EmailInput from "./components/emailInput";
+import PasswordInput from "./components/passwordInput";
+import SignButton from "./components/signButton";
 
 export default function Login() {
+    const [ email, setEmail ] = useState<string>("");
+    const [ password, setPassword ] = useState<string>("");
+
+    const [ fontsLoaded ] = useFonts({
+        "Sigmar": require("../assets/fonts/Sigmar/Sigmar-Regular.ttf"),
+        "Titan_One": require("../assets/fonts/Titan_One/TitanOne-Regular.ttf"),
+        "PlayWright": require("../assets/fonts/Playwrite_HU/PlaywriteHU-VariableFont_wght.ttf"),
+        "Alumni_Sans": require("../assets/fonts/Alumni_Sans_Pinstripe/AlumniSansPinstripe-Regular.ttf")
+    })
+
     return (
-        <View style={styles.container}>
-            <Text style={styles.text}>Login</Text>
-        </View>
+        <SafeAreaProvider>
+            <LinearGradient
+            colors={["#720719ff", "#35072cff"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.container}
+            >
+                <SafeAreaView edges={["top", "left", "right"]} style={styles.safeArea}>
+                    <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()} style={{ flex: 1 }}>
+                        <KeyboardAvoidingView
+                        style={{ flex: 1, backgroundColor: "transparent", justifyContent: "space-between"}}
+                        behavior={Platform.OS == "ios" ? "padding" : "height"}
+                        >
+                            <View>
+                                <Text style={[
+                                    styles.welcomeText,
+                                    {
+                                        fontFamily: fontsLoaded ? "Sigmar" : "System",
+                                    }
+                                ]}>Hello</Text>
+                                <Text style={[
+                                    styles.welcomeText,
+                                    {
+                                        fontFamily: fontsLoaded ? "Sigmar" : "System",
+                                    }
+                                ]}>Sign In!</Text>
+                            </View>
+
+                            <View style={styles.inputContainer}>
+                                <View>
+                                    <EmailInput />
+                                    <PasswordInput />
+                                    <Link href="./" asChild>
+                                        <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
+                                    </Link>
+                                </View>
+                                <SignButton font="Sigmar" label="Sign In" link='' bg='#720719ff' color='white' />
+                                <View style={styles.bottomContainer}>
+                                    <Text style={styles.noAccountText}>Don't have an account?</Text>
+                                    <Link href="./register" asChild>
+                                        <Text style={styles.signUpLink}>Sign Up</Text>
+                                    </Link>
+                                </View>
+                            </View>
+                        </KeyboardAvoidingView>
+                    </TouchableWithoutFeedback>
+                    
+                </SafeAreaView>
+            </LinearGradient>
+        </SafeAreaProvider>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center'
     },
-    text: {
-        color: 'black',
-        fontSize: 20,
+    safeArea: {
+        flex: 1,
+    },
+    welcomeText: {
+        color: "white",
+        fontSize: 30,
+        paddingVertical: 3,
+        paddingHorizontal: 20,
+        letterSpacing: 2
+    },
+    inputContainer: {
+        height: "80%",
+        backgroundColor: "white",
+        borderTopLeftRadius: 30,
+        borderTopRightRadius: 30,
+        paddingHorizontal: 20,
+        paddingVertical: 30,
+        alignItems: "center",
+        justifyContent: "space-between"
+    },
+    forgotPasswordText: {
+        color: "#720719ff",
+        fontSize: 16,
+        alignSelf: "flex-end",
+        marginTop: 10,
+        marginBottom: 20
+    },
+    bottomContainer: {
+        width: "90%",
+        alignItems: "flex-end",
+        paddingBottom: 20
+    },
+    noAccountText: {
+        color: "#720719ff",
+        fontSize: 16,
+        marginBottom: 10,
+    },
+    signUpLink: {
+        color: "#720719ff",
+        fontSize: 18,
+        fontWeight: "bold"
     }
 });

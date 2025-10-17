@@ -39,8 +39,8 @@ export default function Index() {
               ]}>
                 Welcome Back
               </Text>
-              <SignButton font="Sigmar" label="Sign In" link='login' />
-              <SignButton font="Sigmar" label="Sign Up" link='register' />
+              <SignButton font="Sigmar" label="Sign In" link='login' bg='#720719ff' color='white' />
+              <SignButton font="Sigmar" label="Sign Up" link='register' bg='white' color='#720719ff' />
             </View>
             <View style={styles.socialsContainer}>
               <Text style={[

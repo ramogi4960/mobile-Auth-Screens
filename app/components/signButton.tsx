@@ -5,21 +5,19 @@ interface SignButtonProps {
     font?: "Sigmar" | "Titan_One" | "PlayWright" | "Alumni_Sans";
     label: "Sign In" | "Sign Up";
     link?: string;
+    color: string;
+    bg: string;
 }
 
-export default function SignButton({ font, label, link }: SignButtonProps) {
+export default function SignButton({ font, label, link, color, bg }: SignButtonProps) {
     const router = useRouter();
-
-    const innerStyle = {
-        backgroundColor: label === "Sign In" ? "transparent" : "#fff" ,
-        color: label === "Sign In" ? "#fff" : "#720719ff"
-    }
+    
     return (
         <Pressable
         style={[
             styles.button,
             {
-                backgroundColor: innerStyle.backgroundColor
+                backgroundColor: bg
             }
         ]}
         onPress={() => router.push(`../${link}`)}
@@ -28,7 +26,7 @@ export default function SignButton({ font, label, link }: SignButtonProps) {
                 styles.buttonText,
                 {
                     fontFamily: font ? font : "System",
-                    color: innerStyle.color
+                    color: color
                 }
             ]}>{ label.toUpperCase() }</Text>
         </Pressable>
