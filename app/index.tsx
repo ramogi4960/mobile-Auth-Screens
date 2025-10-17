@@ -16,49 +16,50 @@ export default function Index() {
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.safeArea}>
-        <LinearGradient
-        colors={["#720719ff", "#35072cff"]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={styles.container}>
+      <LinearGradient
+      colors={["#720719ff", "#35072cff"]}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 0 }}
+      style={styles.safeArea}
+      >
+        <SafeAreaView style={styles.container}>
           <View style={styles.imageContainer}>
-            <Image
-            source={require("../assets/newImages/Internet on the go-bro-3.png")}
-            style={styles.image}
-            contentFit="cover"
-            />
-          </View>
-          <View style={styles.buttonsContainer}>
-            <Text style={[
-              styles.welcomeText,
-              {
-                fontFamily: fontsLoaded ? "PlayWright" : "System",
-              }
-            ]}>
-              Welcome Back
-            </Text>
-            <SignButton font="Sigmar" label="Sign In" link='login' />
-            <SignButton font="Sigmar" label="Sign Up" link='register' />
-          </View>
-          <View style={styles.socialsContainer}>
-            <Text style={[
-              styles.socialsText,
-              {
-                fontFamily: fontsLoaded ? "Sigmar" : "System",
-              }
-            ]}>
-              Login with Social media
-              </Text>
-            <View style={styles.socialsIconsContainer}>
-              <FontAwesome name="facebook" size={28} color="#720719ff" style={styles.socialsIconStyle} />
-              <FontAwesome name="twitter" size={28} color="#720719ff" style={styles.socialsIconStyle} />
-              <FontAwesome name="instagram" size={28} color={"#720719ff"} style={styles.socialsIconStyle} />
+              <Image
+              source={require("../assets/newImages/Internet on the go-bro-3.png")}
+              style={styles.image}
+              contentFit="cover"
+              />
             </View>
-          </View>
-          
-        </LinearGradient>
-      </SafeAreaView>
+            <View style={styles.buttonsContainer}>
+              <Text style={[
+                styles.welcomeText,
+                {
+                  fontFamily: fontsLoaded ? "PlayWright" : "System",
+                }
+              ]}>
+                Welcome Back
+              </Text>
+              <SignButton font="Sigmar" label="Sign In" link='login' />
+              <SignButton font="Sigmar" label="Sign Up" link='register' />
+            </View>
+            <View style={styles.socialsContainer}>
+              <Text style={[
+                styles.socialsText,
+                {
+                  fontFamily: fontsLoaded ? "Sigmar" : "System",
+                }
+              ]}>
+                Login with Social media
+                </Text>
+              <View style={styles.socialsIconsContainer}>
+                <FontAwesome name="facebook" size={28} color="#720719ff" style={styles.socialsIconStyle} />
+                <FontAwesome name="twitter" size={28} color="#720719ff" style={styles.socialsIconStyle} />
+                <FontAwesome name="instagram" size={28} color={"#720719ff"} style={styles.socialsIconStyle} />
+              </View>
+            </View>
+        </SafeAreaView>
+        
+      </LinearGradient>
     </SafeAreaProvider>
   );
 }
@@ -66,8 +67,7 @@ export default function Index() {
 
 const styles = StyleSheet.create({
   safeArea: {
-    flex: 1,
-    backgroundColor: "#000"
+    flex: 1
   },
   container: {
     flex: 1,
@@ -131,3 +131,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6
   }
 })
+
+/*
+
+*/
