@@ -1,10 +1,10 @@
-import { useRouter } from "expo-router";
+import { ExternalPathString, RelativePathString, useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text } from "react-native";
 
 interface SignButtonProps {
     font?: "Sigmar" | "Titan_One" | "PlayWright" | "Alumni_Sans";
     label: "Sign In" | "Sign Up";
-    link?: string;
+    link: RelativePathString | ExternalPathString;
     color: string;
     bg: string;
 }
@@ -20,7 +20,7 @@ export default function SignButton({ font, label, link, color, bg }: SignButtonP
                 backgroundColor: bg
             }
         ]}
-        onPress={() => router.push(`../${link}`)}
+        onPress={() => router.push(link)}
         >
             <Text style={[
                 styles.buttonText,
@@ -39,11 +39,9 @@ const styles = StyleSheet.create({
         height: 55,
         justifyContent: "center",
         alignItems: "center",
-        borderColor: "#fff",
-        borderWidth: 1,
         borderRadius: 35,
         marginVertical: 10,
-        boxShadow: "2px 2px 10px #000",
+        boxShadow: "0 0 5px #000",
     },
     buttonText: {
         color: "#fff",

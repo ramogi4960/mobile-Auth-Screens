@@ -56,7 +56,7 @@ export default function Login() {
                                         <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
                                     </Link>
                                 </View>
-                                <SignButton font="Sigmar" label="Sign In" link='' bg='#720719ff' color='white' />
+                                <SignButton font="Sigmar" label="Sign In" link='./' bg='#720719ff' color='white' />
                                 <View style={styles.bottomContainer}>
                                     <Text style={styles.noAccountText}>Don't have an account?</Text>
                                     <Link href="./register" asChild>

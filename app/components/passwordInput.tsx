@@ -5,14 +5,16 @@ import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-nativ
 interface PasswordInputProps {
     password: string;
     setPassword: (password: string) => void;
+    confirm?: boolean;
 }
 
-export default function PasswordInput({ password, setPassword }: PasswordInputProps) {
+export default function PasswordInput({ password, setPassword, confirm }: PasswordInputProps) {
     const [ hide, setHide ] = useState<boolean>(true)
+    const label = confirm ? "Confirm Password" : "Password";
 
     return (
         <View style={styles.container}>
-            <Text style={styles.label}>Password</Text>
+            <Text style={styles.label}>{ label }</Text>
             <View style={styles.inputContainer}>
                 <TextInput
                     placeholder="password"
