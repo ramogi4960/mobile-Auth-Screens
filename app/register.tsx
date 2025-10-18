@@ -7,8 +7,10 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import EmailInput from "./components/emailInput";
 import PasswordInput from "./components/passwordInput";
 import SignButton from "./components/signButton";
+import UsernameInput from "./components/usernameInput";
 
 export default function Login() {
+    const [ username, setUsername ] = useState<string>("");
     const [ email, setEmail ] = useState<string>("");
     const [ password, setPassword ] = useState<string>("");
     const [ confirmPassword, setConfirmPassword ] = useState<string>("");
@@ -51,6 +53,7 @@ export default function Login() {
 
                             <View style={styles.inputContainer}>
                                 <View>
+                                    <UsernameInput username={username} setUsername={setUsername} />
                                     <EmailInput email={email} setEmail={setEmail} />
                                     <PasswordInput password={password} setPassword={setPassword} />
                                     <PasswordInput password={confirmPassword} setPassword={setConfirmPassword} confirm />
