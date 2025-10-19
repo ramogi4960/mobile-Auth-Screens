@@ -2,18 +2,19 @@ import { useFonts } from "expo-font";
 import { LinearGradient } from "expo-linear-gradient";
 import { Link } from "expo-router";
 import { useState } from "react";
-import { Keyboard, KeyboardAvoidingView, Platform, StyleSheet, Text, TouchableWithoutFeedback, View } from "react-native";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableWithoutFeedback, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import EmailInput from "./components/emailInput";
 import PasswordInput from "./components/passwordInput";
 import SignButton from "./components/signButton";
 import UsernameInput from "./components/usernameInput";
 
-export default function Login() {
+export default function Register() {
     const [ username, setUsername ] = useState<string>("");
     const [ email, setEmail ] = useState<string>("");
     const [ password, setPassword ] = useState<string>("");
     const [ confirmPassword, setConfirmPassword ] = useState<string>("");
+    const insets = useSafeAreaInsets();
 
     const [ fontsLoaded ] = useFonts({
         "Sigmar": require("../assets/fonts/Sigmar/Sigmar-Regular.ttf"),
@@ -31,41 +32,48 @@ export default function Login() {
             style={styles.container}
             >
                 <SafeAreaView edges={["top", "left", "right"]} style={styles.safeArea}>
-                    <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()} style={{ flex: 1 }}>
+                    <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()} >
                         <KeyboardAvoidingView
                         style={{ flex: 1, backgroundColor: "transparent", justifyContent: "space-between"}}
                         behavior={Platform.OS == "ios" ? "padding" : "height"}
+                        keyboardVerticalOffset={Platform.OS == "ios" ? insets.top + 10 : insets.top }
                         >
-                            <View>
-                                <Text style={[
-                                    styles.welcomeText,
-                                    {
-                                        fontFamily: fontsLoaded ? "Sigmar" : "System",
-                                    }
-                                ]}>Create Your</Text>
-                                <Text style={[
-                                    styles.welcomeText,
-                                    {
-                                        fontFamily: fontsLoaded ? "Sigmar" : "System",
-                                    }
-                                ]}>Account</Text>
-                            </View>
-
-                            <View style={styles.inputContainer}>
+                            <ScrollView
+                                contentContainerStyle={{ flexGrow: 1, justifyContent: "space-between" }}
+                                keyboardShouldPersistTaps="handled"
+                            >
                                 <View>
-                                    <UsernameInput username={username} setUsername={setUsername} />
-                                    <EmailInput email={email} setEmail={setEmail} />
-                                    <PasswordInput password={password} setPassword={setPassword} />
-                                    <PasswordInput password={confirmPassword} setPassword={setConfirmPassword} confirm />
+                                    <Text style={[
+                                        styles.welcomeText,
+                                        {
+                                            fontFamily: fontsLoaded ? "Sigmar" : "System",
+                                        }
+                                    ]}>Create Your</Text>
+                                    <Text style={[
+                                        styles.welcomeText,
+                                        {
+                                            fontFamily: fontsLoaded ? "Sigmar" : "System",
+                                        }
+                                    ]}>Account</Text>
                                 </View>
-                                <SignButton font="Sigmar" label="Sign Up" link='./' bg='#720719ff' color='white' />
-                                <View style={styles.bottomContainer}>
-                                    <Text style={styles.noAccountText}>Already have an account?</Text>
-                                    <Link href="./login" asChild>
-                                        <Text style={styles.signUpLink}>Sign In</Text>
-                                    </Link>
+
+                                <View style={styles.inputContainer}>
+                                    <View>
+                                        <UsernameInput username={username} setUsername={setUsername} />
+                                        <EmailInput email={email} setEmail={setEmail} />
+                                        <PasswordInput password={password} setPassword={setPassword} />
+                                        <PasswordInput password={confirmPassword} setPassword={setConfirmPassword} confirm />
+                                    </View>
+                                    <SignButton font="Sigmar" label="Sign Up" link='./' bg='#720719ff' color='white' />
+                                    <View style={styles.bottomContainer}>
+                                        <Text style={styles.noAccountText}>Already have an account?</Text>
+                                        <Link href="./login" asChild>
+                                            <Text style={styles.signUpLink}>Sign In</Text>
+                                        </Link>
+                                    </View>
                                 </View>
-                            </View>
+                            </ScrollView>
+                            
                         </KeyboardAvoidingView>
                     </TouchableWithoutFeedback>
                     
